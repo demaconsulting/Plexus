@@ -80,8 +80,7 @@ archive with several parts), do not translate the diagram yourself: hand its *tr
 complete model, so a format adapter has two jobs, writing the tree in the target syntax and reading it back, and
 everything else (validation, ids, routes, groups, node payloads, z-order) stays Plexus's business.
 
-The example uses [Tomlyn](https://github.com/xoofx/Tomlyn), a TOML library for .NET (NuGet package `Tomlyn`, version
-2.10.1 at the time of writing):
+The example uses [Tomlyn](https://github.com/xoofx/Tomlyn), a TOML library for .NET (NuGet package `Tomlyn`):
 
 ```bash
 dotnet add package Tomlyn
