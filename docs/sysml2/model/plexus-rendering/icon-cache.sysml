@@ -12,4 +12,7 @@ package PlexusRendering_IconCache {
             requirementFiles = ("docs/reqstream/plexus-rendering/icon-cache.yaml");
         }
     }
+
+    // Rasterizes SVG icons with CanvasNet
+    dependency IconCache to OtsDependencies::CanvasNet;
 }

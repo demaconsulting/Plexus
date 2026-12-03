@@ -59,4 +59,9 @@ package PlexusDesignViews {
     view PlexusAvaloniaPropertyGridView {
         expose PlexusAvaloniaPropertyGrid::PlexusAvaloniaPropertyGridSystem;
     }
+
+    view ToolchainView : InterconnectionView {
+        expose OtsTools::Toolchain;
+        filter not (@SysML::Documentation);
+    }
 }

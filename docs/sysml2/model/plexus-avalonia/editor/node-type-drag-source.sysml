@@ -12,4 +12,7 @@ package PlexusAvalonia_NodeTypeDragSource {
             requirementFiles = ("docs/reqstream/plexus-avalonia/editor/node-type-drag-source.yaml");
         }
     }
+
+    // Starts Avalonia drag-and-drop from pointer input
+    dependency NodeTypeDragSource to OtsDependencies::Avalonia;
 }

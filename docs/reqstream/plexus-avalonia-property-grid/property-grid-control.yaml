@@ -18,6 +18,8 @@ sections:
               and report when there is nothing to show.
             justification: |
               Decomposes PlexusAvaloniaPropertyGrid-Grid-Display; the grid is the user's window onto an object.
+            children:
+              - Plexus-OTS-Avalonia-Render
             tests:
               - PropertyGrid_Rows_ShowCategoriesAndBrowsableProperties
               - PropertyGrid_CustomSource_ReplacesSelectedObject

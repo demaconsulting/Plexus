@@ -27,6 +27,6 @@ package PlexusRendering {
         part scenePainter : ScenePainter;
         part canvasTextMeasurer : CanvasTextMeasurer;
         part iconCache : IconCache;
-        ref part canvasNet : CanvasNet;
+        part canvasNet : CanvasNet;
     }
 }

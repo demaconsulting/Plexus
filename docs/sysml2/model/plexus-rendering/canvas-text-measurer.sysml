@@ -12,4 +12,7 @@ package PlexusRendering_CanvasTextMeasurer {
             requirementFiles = ("docs/reqstream/plexus-rendering/canvas-text-measurer.yaml");
         }
     }
+
+    // Measures text with the CanvasNet font engine
+    dependency CanvasTextMeasurer to OtsDependencies::CanvasNet;
 }

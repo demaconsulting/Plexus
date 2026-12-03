@@ -12,4 +12,7 @@ package PlexusRendering_PlexusRenderer {
             requirementFiles = ("docs/reqstream/plexus-rendering/plexus-renderer.yaml");
         }
     }
+
+    // Renders onto a CanvasNet surface and encodes it as PNG
+    dependency PlexusRenderer to OtsDependencies::CanvasNet;
 }

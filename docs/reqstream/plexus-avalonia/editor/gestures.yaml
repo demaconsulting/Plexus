@@ -20,6 +20,8 @@ sections:
                 justification: |
                   Decomposes PlexusAvalonia-Editor-PointerEditing; a click must not become a move, and snapping the
                   pressed element itself keeps elements on the grid even if they started off it.
+                children:
+                  - Plexus-OTS-Avalonia-Input
                 tests:
                   - MoveGesture_Move_BelowThreshold_EditsNothing
                   - MoveGesture_Complete_AfterDrag_SnapsAndRecordsOneUndoEntry

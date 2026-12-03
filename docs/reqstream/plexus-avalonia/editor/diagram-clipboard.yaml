@@ -19,6 +19,8 @@ sections:
                 justification: |
                   Decomposes PlexusAvalonia-Editor-Clipboard; the specific format identifies Plexus content exactly,
                   and the text copy lets other applications and older versions receive it.
+                children:
+                  - Plexus-OTS-Avalonia-Clipboard
                 tests:
                   - SystemDiagramClipboard_SetAsync_Json_WritesTaggedFormatAndTextTogether
 

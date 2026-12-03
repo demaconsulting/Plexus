@@ -12,4 +12,7 @@ package PlexusRendering_ScenePainter {
             requirementFiles = ("docs/reqstream/plexus-rendering/scene-painter.yaml");
         }
     }
+
+    // Paints scene primitives with CanvasNet
+    dependency ScenePainter to OtsDependencies::CanvasNet;
 }

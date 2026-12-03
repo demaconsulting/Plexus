@@ -35,21 +35,28 @@ model under `docs/sysml2/`.
 
 The following OTS items are also covered:
 
-- **Avalonia** — UI framework hosting the editor control
-- **CanvasNet** — drawing, text, SVG and PNG library used by the headless renderer
-- **SvgSkia** — SVG icon library used by the editor control
-- **ApiMark** — API reference generation tool
-- **BuildMark** — build-notes documentation tool
-- **FileAssert** — document assertion tool
-- **Pandoc** — Markdown-to-HTML conversion tool
-- **ReqStream** — requirements traceability tool
-- **ReviewMark** — file review enforcement tool
-- **SarifMark** — SARIF report conversion tool
-- **SonarMark** — SonarCloud quality report tool
-- **SysML2Tools** — architecture model lint and diagram rendering tool
-- **VersionMark** — tool-version documentation tool
-- **WeasyPrint** — HTML-to-PDF conversion tool
-- **xUnit** — unit-testing framework
+- Runtime OTS (shipped with the packages):
+  - **Avalonia** — UI framework hosting the editor control and the property grid
+  - **CanvasNet** — drawing, text, SVG and PNG library used by the headless renderer
+  - **SvgSkia** — SVG icon library used by the editor control
+- OTS tools (the Toolchain; never shipped):
+  - **ApiMark** — API reference generation tool
+  - **BuildMark** — build-notes documentation tool
+  - **CanvasNet Tool** — diagram and image tool used as the Pandoc filter of the documents
+  - **FileAssert** — document assertion tool
+  - **LintMark** — Markdown lint and auto-fix tool
+  - **Pandoc** — Markdown-to-HTML conversion tool
+  - **ReqStream** — requirements traceability tool
+  - **ReviewMark** — file review enforcement tool
+  - **SarifMark** — SARIF report conversion tool
+  - **SonarMark** — SonarCloud quality report tool
+  - **SonarScanner** — SonarCloud static analysis scanner
+  - **SysML2Tools** — architecture model lint and diagram rendering tool
+  - **TextLint** — spell-checking tool
+  - **VersionMark** — tool-version documentation tool
+  - **WeasyPrint** — HTML-to-PDF conversion tool
+  - **xUnit** — unit-testing framework
+  - **YamlLint** — YAML lint and auto-fix tool
 
 This verification documentation covers the same software items as the design documentation.
 
@@ -79,8 +86,10 @@ System names in documentation paths are kebab-case: `plexus`, `plexus-rendering`
 
 OTS items have parallel artifacts in:
 
-- Requirements: `docs/reqstream/ots/{ots-name}.yaml` (kebab-case)
-- Verification: `docs/verification/ots/{ots-name}.md` (kebab-case)
+- Requirements: `docs/reqstream/ots/{ots-name}.yaml` for runtime OTS and`
+  docs/reqstream/ots/tools/{tool-name}.yaml` for OTS tools (kebab-case)
+- Verification: `docs/verification/ots/{ots-name}.md` for runtime OTS and`
+  docs/verification/ots/tools/{tool-name}.md` for OTS tools (kebab-case)
 
 Review-sets: defined in `.reviewmark.yaml`
 

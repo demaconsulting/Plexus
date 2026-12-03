@@ -28,6 +28,8 @@ sections:
               object shows its properties, a value shows a Value row.
             justification: |
               Decomposes PlexusAvaloniaPropertyGrid-Grid-CollectionEditor; members are edited where they are listed.
+            children:
+              - Plexus-OTS-Avalonia-Render
             tests:
               - CollectionEditorView_NestedGrid_EditsSelectedMember
               - CollectionEditorView_ValueElements_UseValueRowAndFormatter

@@ -114,8 +114,8 @@ host-supplied types other than through the host's declared data type or `INodeDa
 Plexus has no OTS or shared-package runtime dependencies: it is implemented against the .NET Base Class Library only,
 including `System.Text.Json` (source-generated context) for snapshot and clipboard text. Build-time analyzers and
 SBOM and source-link packages are private build assets and are not dependencies of consumers. Documentation and
-quality tools are OTS items documented in the OTS design (see *OTS Integration Design*); they are not linked into the
-package. The PlexusRendering and PlexusAvalonia systems depend on Plexus; Plexus depends on neither.
+quality tools are OTS tools, parts of the Toolchain rather than of this system (see *OTS Integration Design*); they are
+not linked into the package. The PlexusRendering and PlexusAvalonia systems depend on Plexus; Plexus depends on neither.
 
 ## Risk Control Measures
 

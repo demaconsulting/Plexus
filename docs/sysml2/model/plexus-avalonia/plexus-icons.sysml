@@ -12,4 +12,10 @@ package PlexusAvalonia_PlexusIcons {
             requirementFiles = ("docs/reqstream/plexus-avalonia/plexus-icons.yaml");
         }
     }
+
+    // Produces Avalonia images
+    dependency PlexusIcons to OtsDependencies::Avalonia;
+
+    // Converts SVG text with Svg.Controls.Skia.Avalonia
+    dependency PlexusIcons to OtsDependencies::SvgSkia;
 }

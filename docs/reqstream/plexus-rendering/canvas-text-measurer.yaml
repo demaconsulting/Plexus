@@ -13,6 +13,8 @@ sections:
             title: The measurer shall report a text width that grows with the length of the text.
             justification: |
               Decomposes PlexusRendering-Render-TextLayout; node sizes and label wrapping are computed from widths.
+            children:
+              - Plexus-OTS-CanvasNet-Text
             tests:
               - CanvasTextMeasurer_Measure_LongerText_IsWider
 

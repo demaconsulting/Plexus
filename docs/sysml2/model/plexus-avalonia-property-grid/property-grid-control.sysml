@@ -12,4 +12,7 @@ package PlexusAvaloniaPropertyGrid_PropertyGridControl {
             requirementFiles = ("docs/reqstream/plexus-avalonia-property-grid/property-grid-control.yaml");
         }
     }
+
+    // Is an Avalonia control
+    dependency PropertyGridControl to OtsDependencies::Avalonia;
 }
