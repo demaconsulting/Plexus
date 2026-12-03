@@ -86,10 +86,10 @@ System names in documentation paths are kebab-case: `plexus`, `plexus-rendering`
 
 OTS items have parallel artifacts in:
 
-- Requirements: `docs/reqstream/ots/{ots-name}.yaml` for runtime OTS and`
-  docs/reqstream/ots/tools/{tool-name}.yaml` for OTS tools (kebab-case)
-- Verification: `docs/verification/ots/{ots-name}.md` for runtime OTS and`
-  docs/verification/ots/tools/{tool-name}.md` for OTS tools (kebab-case)
+- Requirements: `docs/reqstream/ots/{ots-name}.yaml` for runtime OTS and
+  `docs/reqstream/ots/tools/{tool-name}.yaml` for OTS tools (kebab-case)
+- Verification: `docs/verification/ots/{ots-name}.md` for runtime OTS and
+  `docs/verification/ots/tools/{tool-name}.md` for OTS tools (kebab-case)
 
 Review-sets: defined in `.reviewmark.yaml`
 

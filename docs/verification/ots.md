@@ -18,8 +18,8 @@ self-validation CLI flags (where the tool provides a `--validate` or equivalent 
 and pipeline-evidence-based verification (where a passing CI pipeline run, having produced and
 validated the expected output at each stage, constitutes proof that the tool executed correctly).
 
-Each item's individual verification document (`docs/verification/ots/{ots-name}.md` for runtime OTS,`
-docs/verification/ots/tools/{tool-name}.md` for OTS tools) records the detailed approach and named test scenarios.
+Each item's individual verification document (`docs/verification/ots/{ots-name}.md` for runtime OTS or
+`docs/verification/ots/tools/{tool-name}.md` for OTS tools) records the detailed approach and named test scenarios.
 
 ## OTS Items
 

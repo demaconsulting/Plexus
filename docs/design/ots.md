@@ -51,7 +51,8 @@ third-party libraries, but they are not shipped and are outside the scope of thi
 | xUnit | Tool | Discovers and executes unit and integration tests |
 | YamlLint | Tool | Lints YAML files (`lint.ps1`) and fixes them locally (`fix.ps1`) |
 
-Each item's individual design document (`docs/design/ots/{ots-name}.md` for runtime OTS,`
-docs/design/ots/tools/{tool-name}.md` for OTS tools) records its Purpose, Features Used, and Integration
-Pattern. Each item's requirements and verification evidence are recorded in`
-docs/reqstream/ots[/tools]/{name}.yaml` and `docs/verification/ots[/tools]/{name}.md` respectively.
+Each item's individual design document (`docs/design/ots/{ots-name}.md` for runtime OTS or
+`docs/design/ots/tools/{tool-name}.md` for OTS tools) records its Purpose, Features Used, and Integration
+Pattern. Each item's requirements are recorded in `docs/reqstream/ots/{ots-name}.yaml` or
+`docs/reqstream/ots/tools/{tool-name}.yaml`, and its verification evidence in
+`docs/verification/ots/{ots-name}.md` or `docs/verification/ots/tools/{tool-name}.md`.

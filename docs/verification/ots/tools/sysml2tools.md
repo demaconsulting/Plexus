@@ -72,8 +72,8 @@ named `svg`.
 #### SysML2Tools_DesignDiagramsSvg
 
 **Scenario**: The build-docs CI job runs `dotnet sysml2tools render` against the real Plexus
-model, then FileAssert checks one SVG file per view declared in`
-docs/sysml2/views/design-views.sysml` (including `ToolchainView`) under `docs/design/generated/`.
+model, then FileAssert checks one SVG file per view declared in
+`docs/sysml2/views/design-views.sysml` (including `ToolchainView`) under `docs/design/generated/`.
 
 **Expected**: Each file exists, is at least 100 bytes, and is well-formed XML with a root element
 named `svg`.
