@@ -187,7 +187,7 @@ their own summary prose ("Re-reads the source's items and values", "Writes the p
   the NuGet package cache, and not in a build from source.
 - **Example correctness.** That an example compiles and behaves as described is a property of the doc comments, not
   of ApiMark, and is not asserted by these tests; the examples were compiled against the shipped assemblies when
-  ApiMark was first adopted (0.5.8), and later ApiMark updates change only how they are rendered.
+  ApiMark was first adopted, and later ApiMark updates change only how they are rendered.
 
 ### Requirements Coverage
 
