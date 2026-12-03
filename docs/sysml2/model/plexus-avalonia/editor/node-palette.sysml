@@ -12,4 +12,7 @@ package PlexusAvalonia_NodePalette {
             requirementFiles = ("docs/reqstream/plexus-avalonia/editor/node-palette.yaml");
         }
     }
+
+    // Is an Avalonia control
+    dependency NodePalette to OtsDependencies::Avalonia;
 }

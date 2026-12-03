@@ -16,6 +16,8 @@ sections:
             justification: |
               Decomposes PlexusRendering-Render-Icons; diagrams repeat the same few icons many times and
               rasterizing SVG is the most expensive step of painting a node.
+            children:
+              - Plexus-OTS-CanvasNet-Svg
             tests:
               - IconCache_Get_SameKeyAndSize_ReturnsSharedSurface
 

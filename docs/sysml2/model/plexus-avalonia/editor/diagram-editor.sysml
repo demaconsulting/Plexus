@@ -12,4 +12,7 @@ package PlexusAvalonia_DiagramEditor {
             requirementFiles = ("docs/reqstream/plexus-avalonia/editor/diagram-editor.yaml");
         }
     }
+
+    // Is an Avalonia control
+    dependency DiagramEditor to OtsDependencies::Avalonia;
 }

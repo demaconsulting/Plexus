@@ -16,6 +16,8 @@ sections:
             justification: |
               Decomposes PlexusAvalonia-TextLayout; node boxes are sized from measured widths and would otherwise
               clip or waste space.
+            children:
+              - Plexus-OTS-Avalonia-Text
             tests:
               - AvaloniaTextMeasurer_Measure_LongerText_IsWider
 

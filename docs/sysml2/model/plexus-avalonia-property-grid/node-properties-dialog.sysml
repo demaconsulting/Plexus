@@ -12,4 +12,7 @@ package PlexusAvaloniaPropertyGrid_NodePropertiesDialog {
             requirementFiles = ("docs/reqstream/plexus-avalonia-property-grid/node-properties-dialog.yaml");
         }
     }
+
+    // Is an Avalonia window
+    dependency NodePropertiesDialog to OtsDependencies::Avalonia;
 }

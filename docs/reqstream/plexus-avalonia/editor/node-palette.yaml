@@ -42,6 +42,8 @@ sections:
                   Decomposes PlexusAvalonia-Editor-NodePalette; users choose a node by what it looks like, so the
                   palette must show what the drop will produce, and sharing the drawing code is the only way to keep
                   the two from drifting apart.
+                children:
+                  - Plexus-OTS-Avalonia-Render
                 tests:
                   - NodePalette_Items_UseTheCanvasScene_WithNameSummaryPortsAndCustomVisual
                   - NodePalette_Item_IsPixelIdenticalToTheDroppedNode

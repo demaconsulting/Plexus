@@ -16,6 +16,8 @@ sections:
               it on Escape, and mask password text; read-only values shall be shown as text.
             justification: |
               Decomposes PlexusAvaloniaPropertyGrid-Grid-Editors; most properties are edited as text.
+            children:
+              - Plexus-OTS-Avalonia-Input
             tests:
               - PropertyEditors_Text_Live_WritesOnEnter
               - PropertyEditors_Text_Live_WritesWhenFocusLeaves

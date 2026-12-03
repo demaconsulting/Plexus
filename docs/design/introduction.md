@@ -34,21 +34,28 @@ Plexus is delivered as four NuGet packages. Each package contains exactly one so
 This document covers the detailed design of these four systems and their constituent software items (see *Software
 Structure*), and the following OTS items:
 
-- **Avalonia** — UI framework hosting the editor control
-- **CanvasNet** — drawing, text, SVG and PNG library used by the headless renderer
-- **SvgSkia** — SVG icon library used by the editor control
-- **ApiMark** — API reference generation tool
-- **BuildMark** — build-notes documentation tool
-- **FileAssert** — document assertion tool
-- **Pandoc** — Markdown-to-HTML conversion tool
-- **ReqStream** — requirements traceability tool
-- **ReviewMark** — file review enforcement tool
-- **SarifMark** — SARIF report conversion tool
-- **SonarMark** — SonarCloud quality report tool
-- **SysML2Tools** — architecture model lint and diagram rendering tool
-- **VersionMark** — tool-version documentation tool
-- **WeasyPrint** — HTML-to-PDF conversion tool
-- **xUnit** — unit-testing framework
+- Runtime OTS (shipped with the packages):
+  - **Avalonia** — UI framework hosting the editor control and the property grid
+  - **CanvasNet** — drawing, text, SVG and PNG library used by the headless renderer
+  - **SvgSkia** — SVG icon library used by the editor control
+- OTS tools (the Toolchain; never shipped):
+  - **ApiMark** — API reference generation tool
+  - **BuildMark** — build-notes documentation tool
+  - **CanvasNet Tool** — diagram and image tool used as the Pandoc filter of the documents
+  - **FileAssert** — document assertion tool
+  - **LintMark** — Markdown lint and auto-fix tool
+  - **Pandoc** — Markdown-to-HTML conversion tool
+  - **ReqStream** — requirements traceability tool
+  - **ReviewMark** — file review enforcement tool
+  - **SarifMark** — SARIF report conversion tool
+  - **SonarMark** — SonarCloud quality report tool
+  - **SonarScanner** — SonarCloud static analysis scanner
+  - **SysML2Tools** — architecture model lint and diagram rendering tool
+  - **TextLint** — spell-checking tool
+  - **VersionMark** — tool-version documentation tool
+  - **WeasyPrint** — HTML-to-PDF conversion tool
+  - **xUnit** — unit-testing framework
+  - **YamlLint** — YAML lint and auto-fix tool
 
 Version applicability: This design applies to all versions of Plexus.
 
@@ -268,8 +275,10 @@ Each software item has corresponding artifacts in parallel directory trees:
 - Tests: `test/DemaConsulting.{System}.Tests/[{Subsystem}/]{Item}Tests.cs` (PascalCase for C#); system tests are
   `{SystemName}Tests.cs`
 - SysML2 model: `docs/sysml2/model/{system}[/{subsystem}...]/{item}.sysml` (kebab-case)
-- OTS items: `docs/reqstream/ots/{ots-name}.yaml`, `docs/design/ots/{ots-name}.md` and
-  `docs/verification/ots/{ots-name}.md`
+- Runtime OTS: `docs/reqstream/ots/{ots-name}.yaml`, `docs/design/ots/{ots-name}.md` and
+  `docs/verification/ots/{ots-name}.md`, modeled in `docs/sysml2/model/ots.sysml`
+- OTS tools: `docs/reqstream/ots/tools/{tool-name}.yaml`, `docs/design/ots/tools/{tool-name}.md` and
+  `docs/verification/ots/tools/{tool-name}.md`, modeled as the `Toolchain` in `docs/sysml2/model/tools.sysml`
 - Review-sets: defined in `.reviewmark.yaml`
 
 System names in documentation paths are kebab-case: `plexus`, `plexus-rendering`, `plexus-avalonia` and

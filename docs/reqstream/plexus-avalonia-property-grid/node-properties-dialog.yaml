@@ -26,6 +26,8 @@ sections:
               edits through a staged session.
             justification: |
               Decomposes PlexusAvaloniaPropertyGrid-Plexus-Dialog; staging keeps the node untouched until OK.
+            children:
+              - Plexus-OTS-Avalonia-Render
             tests:
               - NodePropertiesDialog_ShowAsync_ShowsTheNodeInAStagedGrid
 

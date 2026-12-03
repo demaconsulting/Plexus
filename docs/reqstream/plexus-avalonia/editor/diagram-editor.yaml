@@ -67,6 +67,8 @@ sections:
                   and the live connection preview, onto its drawing surface.
                 justification: |
                   Decomposes PlexusAvalonia-Editor-SceneSync; the rendered frame is what the user sees.
+                children:
+                  - Plexus-OTS-Avalonia-Render
                 tests:
                   - DiagramEditor_Render_SmallDiagram_PaintsNodesWiresAndText
                   - DiagramEditor_Render_GroupsAndConnectPreview_SavesPicture

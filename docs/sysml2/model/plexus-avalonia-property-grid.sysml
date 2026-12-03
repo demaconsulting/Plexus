@@ -38,7 +38,7 @@ package PlexusAvaloniaPropertyGrid {
         part propertyGridDialog : PropertyGridDialog;
         part plexusNodeSource : PlexusNodeSource;
         part nodePropertiesDialog : NodePropertiesDialog;
-        ref part avalonia : Avalonia;
+        part avalonia : Avalonia;
         ref part core : Plexus::PlexusSystem;
     }
 }

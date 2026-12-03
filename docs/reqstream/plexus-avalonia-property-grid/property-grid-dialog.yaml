@@ -25,6 +25,8 @@ sections:
               scope and return true, and discard them on Cancel and return false.
             justification: |
               Decomposes PlexusAvaloniaPropertyGrid-Grid-Dialog; the dialog is one undo step.
+            children:
+              - Plexus-OTS-Avalonia-Render
             tests:
               - PropertyGridDialog_Ok_CommitsAndReturnsTrue
               - PropertyGridDialog_Cancel_DiscardsAndReturnsFalse

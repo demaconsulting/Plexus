@@ -12,4 +12,7 @@ package PlexusAvaloniaPropertyGrid_CollectionEditorUi {
             requirementFiles = ("docs/reqstream/plexus-avalonia-property-grid/collection-editor-ui.yaml");
         }
     }
+
+    // Is built from Avalonia controls
+    dependency CollectionEditorUi to OtsDependencies::Avalonia;
 }

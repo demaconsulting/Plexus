@@ -19,6 +19,8 @@ sections:
                   start a drag of the node type, while a smaller movement shall not.
                 justification: |
                   Decomposes PlexusAvalonia-Editor-NodeDrop; a plain click on a palette entry must stay a click.
+                children:
+                  - Plexus-OTS-Avalonia-Input
                 tests:
                   - NodeTypeDragSource_Move_PastThreshold_ConsumesPressToStartDrag
 

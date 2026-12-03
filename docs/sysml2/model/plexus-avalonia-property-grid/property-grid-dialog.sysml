@@ -12,4 +12,7 @@ package PlexusAvaloniaPropertyGrid_PropertyGridDialog {
             requirementFiles = ("docs/reqstream/plexus-avalonia-property-grid/property-grid-dialog.yaml");
         }
     }
+
+    // Is an Avalonia window
+    dependency PropertyGridDialog to OtsDependencies::Avalonia;
 }

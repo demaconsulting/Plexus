@@ -12,4 +12,10 @@ package PlexusAvalonia_ScenePainter {
             requirementFiles = ("docs/reqstream/plexus-avalonia/scene-painter.yaml");
         }
     }
+
+    // Draws through the Avalonia drawing context
+    dependency ScenePainter to OtsDependencies::Avalonia;
+
+    // Draws SVG icon images
+    dependency ScenePainter to OtsDependencies::SvgSkia;
 }

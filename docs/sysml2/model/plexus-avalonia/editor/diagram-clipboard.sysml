@@ -12,4 +12,7 @@ package PlexusAvalonia_DiagramClipboard {
             requirementFiles = ("docs/reqstream/plexus-avalonia/editor/diagram-clipboard.yaml");
         }
     }
+
+    // Uses the Avalonia clipboard
+    dependency DiagramClipboard to OtsDependencies::Avalonia;
 }

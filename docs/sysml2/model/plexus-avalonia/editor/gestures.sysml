@@ -12,4 +12,7 @@ package PlexusAvalonia_Gestures {
             requirementFiles = ("docs/reqstream/plexus-avalonia/editor/gestures.yaml");
         }
     }
+
+    // Handles Avalonia pointer and keyboard input
+    dependency Gestures to OtsDependencies::Avalonia;
 }

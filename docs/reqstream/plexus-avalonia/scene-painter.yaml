@@ -16,6 +16,8 @@ sections:
               of the diagram theme.
             justification: |
               Decomposes PlexusAvalonia-Display; node boxes, wires and labels are what the user sees.
+            children:
+              - Plexus-OTS-Avalonia-Render
             tests:
               - ScenePainter_Paint_NodesWiresAndText_DrawsThemeColors
 
@@ -43,6 +45,8 @@ sections:
               converted without failing.
             justification: |
               Decomposes PlexusAvalonia-Icons; a broken host icon must not stop the diagram from being drawn.
+            children:
+              - Plexus-OTS-SvgSkia-Render
             tests:
               - ScenePainter_Paint_Icon_DrawsIconColors
               - ScenePainter_Paint_BrokenIcon_LeavesIconOutWithoutThrowing

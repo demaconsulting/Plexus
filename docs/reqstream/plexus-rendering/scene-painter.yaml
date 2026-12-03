@@ -13,6 +13,8 @@ sections:
             title: The painter shall fill and stroke rectangles, covering exactly the area of the rectangle.
             justification: |
               Decomposes PlexusRendering-Render-Content; node boxes, group frames and annotations are rectangles.
+            children:
+              - Plexus-OTS-CanvasNet-Rasterize
             tests:
               - ScenePainter_Paint_FilledRect_CoversAreaOnly
 

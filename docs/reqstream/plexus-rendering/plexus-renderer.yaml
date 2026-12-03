@@ -14,6 +14,8 @@ sections:
             title: The renderer shall render a page to the contents of a PNG file.
             justification: |
               Decomposes PlexusRendering-Render-Png; callers need the encoded image bytes to embed or stream.
+            children:
+              - Plexus-OTS-CanvasNet-Png
             tests:
               - PlexusRenderer_RenderPng_DefaultOptions_ProducesPngSignature
 

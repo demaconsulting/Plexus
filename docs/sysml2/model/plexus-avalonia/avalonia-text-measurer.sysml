@@ -12,4 +12,7 @@ package PlexusAvalonia_AvaloniaTextMeasurer {
             requirementFiles = ("docs/reqstream/plexus-avalonia/avalonia-text-measurer.yaml");
         }
     }
+
+    // Measures text with the Avalonia text engine
+    dependency AvaloniaTextMeasurer to OtsDependencies::Avalonia;
 }

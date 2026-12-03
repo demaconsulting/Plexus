@@ -36,11 +36,11 @@ sections:
           - Plexus-OTS-VersionMark-Lint
 
       - id: Quality-StaticAnalysis
-        title: The repository shall rely on SarifMark and SonarMark to enforce static-analysis quality gates.
+        title: The repository shall rely on SonarScanner, SarifMark and SonarMark to enforce static-analysis quality gates.
         tags: [quality]
         justification: |
-          Code quality assurance depends on SarifMark's SARIF-based enforcement and
-          SonarMark's SonarCloud integration. This grouping requirement links those
+          Code quality assurance depends on SonarScanner's analysis upload, SarifMark's
+          SARIF-based enforcement and SonarMark's SonarCloud integration. This grouping requirement links those
           OTS requirements to the quality root so they participate in orphan
           detection without being falsely reported as disconnected from library
           functionality.
@@ -48,6 +48,7 @@ sections:
           - Plexus-OTS-SarifMark
           - Plexus-OTS-SarifMark-Enforcement
           - Plexus-OTS-SonarMark
+          - Plexus-OTS-SonarScanner-Analysis
 
       - id: Quality-PeerReview
         title: The repository shall rely on ReviewMark to enforce peer-review tracking and reporting.
@@ -67,16 +68,18 @@ sections:
           - Plexus-OTS-ReviewMark-DirectoryOverride
 
       - id: Quality-DocumentationGeneration
-        title: The repository shall rely on Pandoc and WeasyPrint to generate HTML and PDF documentation.
+        title: The repository shall rely on Pandoc, WeasyPrint and the CanvasNet tool to generate HTML and PDF documentation.
         tags: [quality]
         justification: |
-          Documentation generation depends on Pandoc's format conversion and
-          WeasyPrint's PDF rendering. This grouping requirement links those OTS
+          Documentation generation depends on Pandoc's format conversion, the CanvasNet
+          tool's diagram rendering and WeasyPrint's PDF rendering. This grouping requirement links those OTS
           requirements to the quality root so they participate in orphan detection
           without being falsely reported as disconnected from library functionality.
         children:
           - Plexus-OTS-Pandoc
           - Plexus-OTS-WeasyPrint
+          - Plexus-OTS-CanvasNetTool-PandocFilter
+          - Plexus-OTS-CanvasNetTool-Render
 
       - id: Quality-RequirementsTraceability
         title: >-
@@ -124,3 +127,21 @@ sections:
         children:
           - Plexus-OTS-SysML2Tools-Lint
           - Plexus-OTS-SysML2Tools-Render
+
+      - id: Quality-Linting
+        title: >-
+          The repository shall rely on YamlLint, LintMark and TextLint to lint its YAML, Markdown and
+          spelling on every CI run.
+        tags: [quality]
+        justification: |
+          Well-formed YAML, consistent Markdown and correct spelling keep the configuration and the
+          compliance documents trustworthy for maintainers and reviewers, not for library callers. CI
+          only lints and fails on findings; repairing fixable problems is a local fix.ps1 step. This
+          grouping requirement links those OTS requirements to the quality root so they participate in
+          orphan detection without being falsely reported as disconnected from library functionality.
+        children:
+          - Plexus-OTS-YamlLint-Lint
+          - Plexus-OTS-YamlLint-Fix
+          - Plexus-OTS-LintMark-Lint
+          - Plexus-OTS-LintMark-Fix
+          - Plexus-OTS-TextLint-SpellCheck

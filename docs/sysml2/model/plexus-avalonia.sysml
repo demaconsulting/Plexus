@@ -27,7 +27,7 @@ package PlexusAvalonia {
         part scenePainter : ScenePainter;
         part avaloniaTextMeasurer : AvaloniaTextMeasurer;
         part plexusIcons : PlexusIcons;
-        ref part avalonia : Avalonia;
-        ref part svgSkia : SvgSkia;
+        part avalonia : Avalonia;
+        part svgSkia : SvgSkia;
     }
 }

@@ -14,6 +14,9 @@ sections:
               A valid SVG icon shall be converted into an image of the size the SVG declares.
             justification: |
               Decomposes PlexusAvalonia-Icons; hosts and the painter draw icons from this image.
+            children:
+              - Plexus-OTS-Avalonia-Render
+              - Plexus-OTS-SvgSkia-Render
             tests:
               - PlexusIcons_GetImage_ValidSvg_ReturnsImage
 
@@ -40,6 +43,8 @@ sections:
             justification: |
               Decomposes PlexusAvalonia-Icons; the host supplies icons, and one broken icon must not break the
               display.
+            children:
+              - Plexus-OTS-SvgSkia-Malformed
             tests:
               - PlexusIcons_GetImage_BrokenSvg_ReturnsNullWithoutThrowing
 

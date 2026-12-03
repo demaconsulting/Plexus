@@ -12,4 +12,7 @@ package PlexusAvaloniaPropertyGrid_PropertyEditors {
             requirementFiles = ("docs/reqstream/plexus-avalonia-property-grid/property-editors.yaml");
         }
     }
+
+    // Are Avalonia controls
+    dependency PropertyEditors to OtsDependencies::Avalonia;
 }
