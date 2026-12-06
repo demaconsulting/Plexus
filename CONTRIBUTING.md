@@ -203,7 +203,8 @@ dotnet build --configuration Release
 dotnet test --configuration Release
 ```
 
-All tests must pass with zero warnings.
+All tests must pass with zero warnings. The script equivalent is `pwsh ./build.ps1 -All`; `-Changed` builds and tests
+only what your changes affect, `-DryRun` shows the selection, and `pwsh ./build.ps1 -Help` lists every switch.
 
 ### 2. Linting
 
