@@ -50,10 +50,12 @@ headless use needs no Avalonia.
 ## Installation
 
 The core package targets .NET 8 or later; the Rendering, Avalonia and PropertyGrid packages target .NET 10 or later.
-Install the core using the .NET CLI, then add the other packages above as you need them:
+Install the core and the renderer used in Getting Started (the renderer needs .NET 10 or later) using the .NET CLI,
+then add the other packages above as you need them:
 
 ```bash
 dotnet add package DemaConsulting.Plexus
+dotnet add package DemaConsulting.Plexus.Rendering
 ```
 
 ## Getting Started
