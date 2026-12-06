@@ -103,7 +103,9 @@ are written as `"Node.port"` (the node's name, a dot, the port's name).
 
 ## Running the Demo
 
-The repository contains a complete reference host application. It needs only the .NET SDK:
+The repository contains a complete reference host application, built only from the public API. It is not shipped in any
+package, and neither is the Puppet tool in `tools/` that drives it (see *Testing and Automating*). It needs only the
+.NET SDK:
 
 ```bash
 dotnet run --project demo/DemaConsulting.Plexus.Demo.Gui -- --sample showcase
