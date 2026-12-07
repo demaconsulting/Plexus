@@ -16,7 +16,7 @@ its automation peer.
 #### Data Model
 
 | Member | Type | Meaning and invariants |
-| --- | --- | --- |
+| -------------------------------- | -------------------------- | ---------------------------------------------------- |
 | `Page` | `DiagramPage?` | Page shown; null shows an empty canvas |
 | `DiagramTheme` | `DiagramTheme?` | Explicit theme; null uses the diagram's theme |
 | `Zoom` | `double` | Clamped to the zoom range; non-finite becomes 1 |

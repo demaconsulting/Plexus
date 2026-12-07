@@ -76,7 +76,7 @@ context menu of such a row resets it.
 ### Supported Annotations
 
 | Annotation or type | Effect in the grid |
-| --- | --- |
+| -------------------------------------- | ----------------------------------------------------------------------- |
 | `[Category]` | The category band the property is listed under (default "Misc"). |
 | `[DisplayName]`, `[Description]` | The row label and the text of the description pane (`[Display]` too). |
 | `[ReadOnly(true)]`, no setter | The row is dimmed and cannot be edited. |

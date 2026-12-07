@@ -13,7 +13,7 @@ type key, which the editor accepts as a drop. It is created through `DiagramEdit
 #### Data Model
 
 | Field | Meaning |
-| --- | --- |
+| ------------------ | ---------------------------------------------------------------------------------- |
 | source | The control being observed |
 | type key | The node type key carried by the drag |
 | pending press | The left-button press waiting to become a drag, or null |

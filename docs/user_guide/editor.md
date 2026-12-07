@@ -133,7 +133,7 @@ cancels it and rolls back. "Ctrl" means Cmd on macOS.
 - **Drop** a node type from a palette creates a node where it is dropped.
 
 | Key | What it does |
-| --- | --- |
+| ------------------------------ | ---------------------------------------------------------------------- |
 | Delete | Deletes the selection (one undo entry) |
 | Ctrl+Z, Ctrl+Y, Ctrl+Shift+Z | Undo, redo |
 | Ctrl+C, Ctrl+X, Ctrl+V | Copy, cut, paste through the operating-system clipboard |

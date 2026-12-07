@@ -25,7 +25,7 @@ This document is intended for:
 Plexus is delivered as four NuGet packages. Each package contains exactly one software system:
 
 | Package | Software System | Purpose |
-| --- | --- | --- |
+| -------------------------------------------- | --------------------------- | --------------------------------------- |
 | DemaConsulting.Plexus | Plexus | UI-free core: model, history, routing |
 | DemaConsulting.Plexus.Rendering | PlexusRendering | Headless PNG rendering using CanvasNet |
 | DemaConsulting.Plexus.Avalonia | PlexusAvalonia | Avalonia diagram editor control |

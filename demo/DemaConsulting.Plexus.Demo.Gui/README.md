@@ -14,7 +14,7 @@ The demo ships five small, original node domains (namespaced keys such as `demo.
 `NodeType.Category`), each with its own port type and color:
 
 | Domain | Node types | Port type (color) |
-| --- | --- | --- |
+| -------- | ----------------------------------------------------------- | ------------------ |
 | Math | Constant, Add, Multiply, Sine, Clamp, Scope | `number` (orange) |
 | Plumbing | Pump, Valve, Tank, Junction, Flow Meter, Drain | `fluid` (blue) |
 | Logic | Switch, AND, OR, NOT, XOR, Lamp | `bool` (green) |

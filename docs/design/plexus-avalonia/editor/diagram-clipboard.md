@@ -14,7 +14,7 @@ formatted text used both for painting and for measuring.
 #### Data Model
 
 | Type | Members and invariants |
-| --- | --- |
+| -------------------------- | ---------------------------------------------------------------------- |
 | `IDiagramClipboard` | `SetAsync(json)` and `GetAsync()`; carries text only (Plexus JSON) |
 | `SystemDiagramClipboard` | The Avalonia clipboard it wraps and the Plexus application format |
 | `TextFormats` | A cache of typefaces by font family and weight; UI thread only |

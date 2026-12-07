@@ -24,7 +24,7 @@ Each item's individual verification document (`docs/verification/ots/{ots-name}.
 ## OTS Items
 
 | OTS Item | Verification Approach |
-| --- | --- |
+| ------------- | ----------------------------------------------------------------------------------- |
 | ApiMark | Pipeline evidence: FileAssert assertions on the API reference inside each package |
 | Avalonia | PlexusAvalonia tests running the editor control on the Avalonia headless platform |
 | BuildMark | Self-validation CLI suite plus pipeline evidence via build-notes document |

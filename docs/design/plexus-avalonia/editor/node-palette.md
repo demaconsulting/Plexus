@@ -19,7 +19,7 @@ peers that make the items scrollable and invocable for UI automation tools.
 #### Data Model
 
 | Field / property | Meaning |
-| --- | --- |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
 | `Types` | The registry, or any sequence of node types, to show; wins over the editor's types |
 | `Editor` | The editor to follow and to add nodes to on activation |
 | `DiagramTheme` | The theme to draw with; wins over the editor's theme; null means the editor's, else classic |

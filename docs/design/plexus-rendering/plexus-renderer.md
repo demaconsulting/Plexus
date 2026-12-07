@@ -15,7 +15,7 @@ page is drawn, at which pixel size, with which theme and background, and orchest
 `PlexusRenderer` is a static class without state. `RenderOptions` is an immutable (init-only) options class:
 
 | Property | Type | Default | Invariant |
-| --- | --- | --- | --- |
+| -------------- | ------------------------------- | --------------------- | --------------------------------- |
 | `Scale` | `double` | 1 | Finite and greater than zero |
 | `Padding` | `double` | 15 | Finite, not negative |
 | `Background` | `Color?` | null (theme canvas) | None |
