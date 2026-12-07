@@ -153,7 +153,7 @@ Wire polish (tests in `WireVisualsTests.cs`):
   (`SceneBuilder_Build_AuditConfiguration_DrawsDotsExactlyAtJunctions`):
 
   | Configuration | Expected |
-  | :--- | :--- |
+  | :------------ | :------- |
   | `TOnStraightTrunk`: one wire straight on, one branching off | one dot at the branch, square corner |
   | `SplitAtCorner`: both branches turn at one point | one dot on the bend, two square corners |
   | `FanOut3`: one input above, two below | dots at the split and where the lower pair separates |

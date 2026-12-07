@@ -45,7 +45,7 @@ sequenceDiagram
 ## External Interfaces
 
 | Interface | Direction | Format | Constraints |
-| --- | --- | --- | --- |
+| ----------------------------- | ---------- | --------------------------------- | ----------------------------------- |
 | `PlexusRenderer.RenderPng` | Out | PNG file contents (byte array) | Opaque backgrounds have no alpha |
 | `PlexusRenderer.SavePng` | Out | PNG file at a caller path | Replaces a file; folder must exist |
 | `PlexusRenderer.Render` | Out | CanvasNet surface, straight alpha | Caller owns and disposes it |

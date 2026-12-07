@@ -18,7 +18,7 @@ The painter is an internal class, used on the UI thread only. One instance is ow
 gestures for their feedback. It holds caches only:
 
 | Cache | Key | Value | Lifetime |
-| --- | --- | --- | --- |
+| ---------------- | -------------------- | ----------------------------------------- | ------------------------------ |
 | Brushes | color | immutable solid brush | life of the painter |
 | Pens | color and thickness | immutable pen, flat caps and round joins | life of the painter |
 | Geometries | path primitive | stream geometry | life of the (immutable) path |

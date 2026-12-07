@@ -29,7 +29,7 @@ third-party libraries, but they are not shipped and are outside the scope of thi
 ## OTS Items
 
 | OTS Item | Kind | Purpose |
-| --- | --- | --- |
+| ------------- | --------- | --------------------------------------------------------------------------------- |
 | ApiMark | Tool | Generates the Markdown API reference shipped in each NuGet package |
 | Avalonia | Runtime | UI framework for the PlexusAvalonia and PlexusAvaloniaPropertyGrid controls |
 | BuildMark | Tool | Generates build-notes documentation from GitHub Actions metadata |

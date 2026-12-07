@@ -15,7 +15,7 @@ primitive kind the core library defines.
 An instance is bound to one surface and holds immutable state set at construction:
 
 | Field | Type | Meaning |
-| --- | --- | --- |
+| --------- | ----------- | ------------------------------------------------------------- |
 | surface | `Surface` | The pixel surface being painted; must not be null |
 | canvas | `Canvas` | The CanvasNet drawing facade over the surface |
 | origin | `Point` | The diagram point that maps to the surface's top-left pixel |

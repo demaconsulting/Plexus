@@ -70,7 +70,7 @@ The control receives every input event. It first lets an open inline editor keep
 asks the cached scene what is under the pointer and creates the matching gesture:
 
 | Press on | Result |
-| --- | --- |
+| -------------------------------- | ------------------------------------------------------------------- |
 | Port | connect gesture |
 | Annotation resize handle | resize gesture |
 | Group collapse toggle | immediate collapse or expand (one undo entry) |

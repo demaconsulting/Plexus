@@ -120,7 +120,7 @@ sequenceDiagram
 ## External Interfaces
 
 | Interface | Direction | Format | Constraints |
-| --- | --- | --- | --- |
+| ----------------------------------- | ----------- | -------------------------------- | ----------------------------- |
 | `ReflectionPropertySource(object)` | In | Annotated .NET object | Not null |
 | `IPropertySource` | In / Out | Items, change notifications | Changes on any thread |
 | `PropertyItem` members | Out | Metadata, values, text, results | `Try...` members never throw |

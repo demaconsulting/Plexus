@@ -71,7 +71,7 @@ only view state.
 ## External Interfaces
 
 | Interface | Dir. | Format | Constraints |
-| --- | --- | --- | --- |
+| ---------------------------------- | ---------- | ----------------------------------- | ---------------------------- |
 | `DiagramEditor` properties | In / Out | Avalonia styled properties | UI thread only |
 | `ShowToolTips` | In / Out | Styled property, default true | Off: no tooltip, no request |
 | `ToolTipRequested` event | Out | Event; pre-filled content | Cancel, null, empty: none |

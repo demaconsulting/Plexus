@@ -39,7 +39,7 @@ The types used in this guide live in the `DemaConsulting.Plexus` namespace unles
 The model separates three concerns, and each chapter of this guide belongs to one of them:
 
 | Concern | Who owns it | What it is |
-| --- | --- | --- |
+| --------------- | ------------------------ | ----------------------------------------------------------------------- |
 | Vocabulary | The host, once | `NodeTypeRegistry`: port types, node types, properties, icons |
 | Content | The user, per document | `Diagram`: pages, nodes, wires, annotations, groups, undo history |
 | Configuration | The host, per diagram | Theme, router, connection rules, wire and node stylers (never saved) |
@@ -128,7 +128,7 @@ The demo ships five small, original node domains, each with its own port type an
 them freely:
 
 | Domain | Node types | Port type (color) |
-| --- | --- | --- |
+| ---------- | --------------------------------------------------------- | ------------------- |
 | Math | Constant, Add, Multiply, Sine, Clamp, Scope | `number` (orange) |
 | Plumbing | Pump, Valve, Tank, Junction, Flow Meter, Drain | `fluid` (blue) |
 | Logic | Switch, AND, OR, NOT, XOR, Lamp | `bool` (green) |

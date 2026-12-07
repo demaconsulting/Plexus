@@ -27,7 +27,7 @@ both sides:
   standard visual and reads the types for layout; Types only stores the reference.
 
 | Item | Kind | Responsibility |
-| --- | --- | --- |
+| ----------------- | ----------- | ---------------------------------------------------------------------------------- |
 | Geometry | Unit | Immutable `Point`, `Size`, `Rect` and RGBA `Color` value types |
 | ConnectionRules | Unit | Host connection decision (`ConnectionValidator`) and the stock rules |
 | History | Subsystem | Undo history: commands, transactions, suspension, dirty tracking |
