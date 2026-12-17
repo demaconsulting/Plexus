@@ -68,14 +68,18 @@
   <!-- Build Tool Dependencies -->
   <ItemGroup>
     <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.5.12" PrivateAssets="All" />
-    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.4" PrivateAssets="all" />
+    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.6" PrivateAssets="all" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
   </ItemGroup>
 
-  <!-- Reviewed license conclusions of the shipped third-party packages. DemaConsulting.CanvasNet (bundled OFL fonts)
-       and System.Numerics.Tensors (code derived from AMD libm, BSD-3-Clause) are not concluded: their declared MIT
-       license understates what they ship, and the owner decides. -->
-  <ItemGroup Label="Reviewed license conclusions (agent-reviewed 2026-12-16)">
+  <!-- Reviewed license conclusions of the shipped third-party packages. The owner decided on 2026-12-17 (policy: AND of
+       the declared license and the licenses of the bundled work) the conclusions of DemaConsulting.CanvasNet (bundled
+       fonts) and System.Numerics.Tensors (code derived from AMD libm). -->
+  <ItemGroup Label="Reviewed license conclusions (agent-reviewed 2026-12-16, decided 2026-12-17)">
+    <SbomMarkConclude Include="DemaConsulting.CanvasNet" Version="[0.2.0, 0.3.0)" Declared="MIT"
+                      License="MIT AND OFL-1.1-RFN AND OFL-1.1-no-RFN" Reason="nuspec MIT; bundled Liberation and Noto fonts; decided 2026-12-17 under owner AND policy" />
+    <SbomMarkConclude Include="System.Numerics.Tensors" Version="[10.0.0, 11.0.0)" Declared="MIT"
+                      License="MIT AND BSD-3-Clause" Reason="nuspec MIT; aocl-libm-ose BSD-3-Clause code; decided 2026-12-17 under owner AND policy" />
     <SbomMarkConclude Include="DemaConsulting.CanvasNet.Svg" Version="[0.2.0, 0.3.0)" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
   </ItemGroup>

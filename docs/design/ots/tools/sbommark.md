@@ -29,12 +29,14 @@ authors. Each project sets `SbomMarkConformance` to `ntia-2021`, so that `dotnet
 conformance profile as the CI gate. The projects of the Rendering, Avalonia and PropertyGrid packages
 reference the core project, so their packages depend on the core package of the same version, and their SBOMs
 list it as a component; none of them bundles a sibling project, so no project needs bundled assets or a list of
-published projects. The Avalonia and PropertyGrid projects also set `SbomMarkDetectors` to `project-assets`:
-the Avalonia package carries an SBOM of its own that lists its designer and build tooling, and merging it would
-list those components as shipped by these packages, without a supplier, and fail the NTIA 2021 check; the restore
-graph lists what the packages depend on at run time. The projects record the reviewed concluded licenses
-(`SbomMarkConclude`) of the shipped third-party packages whose review is complete, and a stale review stays a
-warning (`WarningsNotAsErrors`).
+published projects. The Avalonia package carries an SBOM of its own that lists its designer and build tooling;
+SbomMark merges it, classifies the merged components by delivery and labels them as asserted by the upstream SBOM
+(`sbommark:delivery=upstream-asserted`), infers their suppliers from the upstream authors and reports the gaps of the
+upstream data as SBM7308 warnings (`SbomMarkUpstreamConformance`, default `warn`). The projects record the reviewed
+concluded licenses (`SbomMarkConclude`) of the shipped third-party packages and a stale review stays a warning
+(`WarningsNotAsErrors`). The Avalonia project also names `sbom-decoration-skia.yaml`, which states the Adobe DNG SDK
+license text and concludes the Skia native assets that bundle it, because SbomMark refuses a `LicenseRef-` in an
+`SbomMarkConclude` item.
 
 The `sbommark` command is also consumed as a dotnet tool restored from the tool manifest. The CI
 build job runs `dotnet sbommark --validate --results artifacts/sbommark-self-validation-{os}.trx`
