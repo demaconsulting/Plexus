@@ -21,7 +21,8 @@ from the runtime OTS in `docs/sysml2/model/ots.sysml`. Each provides one stage o
 the documentation, requirements-traceability, testing, and quality-reporting pipeline invoked by `build.ps1`,
 `lint.ps1`, and the `.github/workflows/build.yaml` CI workflow. None of these tools are linked into, or shipped with,
 the compiled NuGet packages (ApiMark contributes only the generated Markdown API reference in each package's `api/`
-folder). The demo applications and agent tooling under `demo/` and `tools/` use further
+folder, and SbomMark only the SBOMs in each package's `_manifest/` folder). The demo applications and agent tooling
+under `demo/` and `tools/` use further
 third-party libraries, but they are not shipped and are outside the scope of this documentation.
 
 ![OTS Tools](ToolchainView.svg)
@@ -41,6 +42,7 @@ third-party libraries, but they are not shipped and are outside the scope of thi
 | ReqStream | Tool | Enforces requirements-to-test traceability |
 | ReviewMark | Tool | Enforces file review coverage and currency |
 | SarifMark | Tool | Converts CodeQL SARIF results into a markdown report |
+| SbomMark | Tool | Embeds, verifies and reports the SBOMs of each NuGet package |
 | SonarMark | Tool | Generates a SonarCloud quality report |
 | SonarScanner | Tool | Submits the static analysis and coverage of the build to SonarCloud |
 | SvgSkia | Runtime | Converts SVG icons to Avalonia images for PlexusAvalonia |

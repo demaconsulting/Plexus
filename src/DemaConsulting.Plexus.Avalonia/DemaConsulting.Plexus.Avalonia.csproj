@@ -36,11 +36,16 @@
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <AnalysisLevel>latest</AnalysisLevel>
 
-    <!-- SBOM Configuration -->
-    <GenerateSBOM>true</GenerateSBOM>
-    <SBOMPackageName>$(PackageId)</SBOMPackageName>
-    <SBOMPackageVersion>$(Version)</SBOMPackageVersion>
-    <SBOMPackageSupplier>Organization: $(Company)</SBOMPackageSupplier>
+    <!-- SBOM Configuration: SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM in the package on 'dotnet pack';
+         the package identity comes from the nuspec and the supplier defaults to the authors.
+         Pack evaluates the NTIA 2021 profile, the same gate that CI applies with 'sbommark check'; CI reports the
+         BSI TR-03183-2 status separately, for information only. -->
+    <SbomMarkConformance>ntia-2021</SbomMarkConformance>
+    <!-- Avalonia carries its own SBOM that lists its designer and build tooling (npm packages, analyzers and
+         legacy netstandard1.x packages, most without a supplier or a license). SbomMark would merge those components
+         into this package as shipped, which fails the NTIA 2021 check. The restore graph lists what this package
+         depends on at run time, so only it is read. -->
+    <SbomMarkDetectors>project-assets</SbomMarkDetectors>
 
     <!-- API Documentation Configuration -->
     <!-- ApiMark turns this project's XML doc comments into gradually-disclosed Markdown API
@@ -68,9 +73,45 @@
   <!-- Build Tool Dependencies -->
   <ItemGroup>
     <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.5.12" PrivateAssets="All" />
-    <PackageReference Include="Microsoft.Sbom.Targets" Version="4.1.13" PrivateAssets="All" />
+    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.4" PrivateAssets="all" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
   </ItemGroup>
+
+  <!-- Reviewed license conclusions of the shipped third-party packages. Avalonia, Avalonia.Remote.Protocol and
+       Avalonia.Skia (code from other projects, listed in the NOTICE file of the repository) and the Skia and
+       HarfBuzz native assets (a THIRD-PARTY-NOTICES file for the bundled native libraries) are not concluded: their
+       declared MIT license understates what they ship, and the owner decides. -->
+  <ItemGroup Label="Reviewed license conclusions (agent-reviewed 2026-12-16)">
+    <SbomMarkConclude Include="Avalonia.BuildServices" Version="[11.0.0, 12.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="MicroCom.Runtime" Version="[0.11.0, 0.12.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="ExCSS" Version="[4.0.0, 5.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream license.txt (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="SkiaSharp" Version="[4.0.0, 5.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; in-package LICENSE.txt (MIT text) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="HarfBuzzSharp" Version="[14.0.0, 15.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; in-package LICENSE.txt (MIT text) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="ShimSkiaSharp" Version="[5.0.0, 6.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Svg.Animation" Version="[5.0.0, 6.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Svg.Model" Version="[5.0.0, 6.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Svg.SceneGraph" Version="[5.0.0, 6.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Svg.Skia" Version="[5.0.0, 6.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Svg.Controls.Skia.Avalonia" Version="[12.0.0, 13.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Svg.Custom" Version="[5.0.0, 6.0.0)" Declared="MS-PL"
+                      License="MS-PL" Reason="nuspec MS-PL expression; upstream src/Svg.Custom/LICENSE.TXT (MS-PL text) reviewed 2026-12-16" />
+  </ItemGroup>
+
+  <!-- A stale review (SBM3046 or SBM3049) stays a visible warning, so that a dependency bump is not a failed build -->
+  <PropertyGroup>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);SBM3046;SBM3049</WarningsNotAsErrors>
+  </PropertyGroup>
 
   <!-- Code Analysis Dependencies -->
   <ItemGroup>

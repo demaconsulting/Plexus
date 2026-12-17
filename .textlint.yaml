@@ -56,6 +56,7 @@ words:
   - Butterworth
   - CLIPBRD
   - Cutme
+  - cyclonedx
   - Dema
   - DEMA
   - demaconsulting
@@ -87,6 +88,8 @@ words:
   - sarif
   - Sarif
   - SARIF
+  - sbommark
+  - sboms
   - Setext
   - shopt
   - slnx
