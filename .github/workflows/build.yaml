@@ -431,7 +431,7 @@ jobs:
           dotnet versionmark --capture --job-id "build-docs" \
             --output "artifacts/versionmark-build-docs.json" -- \
             dotnet git pandoc weasyprint sarifmark sonarmark reqstream \
-            buildmark versionmark reviewmark fileassert textlint sysml2tools canvasnet
+            buildmark versionmark reviewmark fileassert textlint sysml2tools canvasnet sbommark
           echo "✓ Tool versions captured"
 
       # === PREPARE DOCUMENT OUTPUT ===
@@ -493,6 +493,41 @@ jobs:
         run: |
           echo "=== Build Notes Report ==="
           cat docs/build_notes/generated/build_notes.md
+
+      # SbomMark reports the SBOM embedded in each package of this run (windows build, matching this job's OS):
+      # one section for each of the four packages. The package ids share a prefix, so the packages are named
+      # explicitly rather than globbed.
+      - name: Download packages for SBOM reports
+        uses: actions/download-artifact@v8
+        with:
+          name: packages-windows-latest
+          path: sbom-packages
+
+      - name: Generate SBOM Reports with SbomMark
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          dotnet sbommark report "sbom-packages/DemaConsulting.Plexus.${VERSION}.nupkg" \
+            --depth 1 --dependencies all --group license --title "Core Library Dependency Report" \
+            --output docs/build_notes/generated/sbom-core.md
+          dotnet sbommark report "sbom-packages/DemaConsulting.Plexus.Rendering.${VERSION}.nupkg" \
+            --depth 1 --dependencies all --group license --title "Rendering Library Dependency Report" \
+            --output docs/build_notes/generated/sbom-rendering.md
+          dotnet sbommark report "sbom-packages/DemaConsulting.Plexus.Avalonia.${VERSION}.nupkg" \
+            --depth 1 --dependencies all --group license --title "Avalonia Editor Dependency Report" \
+            --output docs/build_notes/generated/sbom-avalonia.md
+          dotnet sbommark report "sbom-packages/DemaConsulting.Plexus.Avalonia.PropertyGrid.${VERSION}.nupkg" \
+            --depth 1 --dependencies all --group license --title "Avalonia Property Grid Dependency Report" \
+            --output docs/build_notes/generated/sbom-property-grid.md
+
+      - name: Display SBOM Reports
+        shell: bash
+        run: |
+          for report in core rendering avalonia property-grid; do
+            echo "=== SBOM Report: ${report} ==="
+            cat "docs/build_notes/generated/sbom-${report}.md"
+          done
 
       - name: Publish Tool Versions
         shell: bash

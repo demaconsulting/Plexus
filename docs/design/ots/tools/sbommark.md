@@ -17,6 +17,8 @@ license review is complete carry reviewed concluded licenses (`SbomMarkConclude`
 - Conformance checking (`sbommark check --profile ntia-2021`), which evaluates an SBOM against the NTIA 2021
   minimum elements
 - Built-in self-validation suite (`--validate`)
+- Dependency reporting (`sbommark report`), which renders the shipped components of a package grouped by license
+  for the build notes
 
 ### Integration Pattern
 
@@ -42,5 +44,6 @@ there (the symbol packages carry no SBOM), runs `dotnet sbommark verify <package
 informational step runs `dotnet sbommark check <package> --profile bsi-tr-03183-2` for each package and never
 fails the job. The build job also runs
 `dotnet fileassert --results artifacts/fileassert-sbommark-{os}.trx sbommark`, which asserts that each of the four
-packages contains both SBOMs and stores the results as OTS evidence. Each invocation is a single process call with
-no persistent state.
+packages contains both SBOMs and stores the results as OTS evidence. The `build-docs` job runs
+`dotnet sbommark report` on each of the four packages that the Windows build produced and adds the four reports to
+the build notes. Each invocation is a single process call with no persistent state.
