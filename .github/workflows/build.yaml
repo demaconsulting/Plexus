@@ -151,7 +151,7 @@ jobs:
           JOB_ID="build-${OS_SHORT}"
           dotnet versionmark --capture --job-id "${JOB_ID}" \
             --output "artifacts/versionmark-${JOB_ID}.json" -- \
-            dotnet git dotnet-sonarscanner versionmark apimark-msbuild textlint
+            dotnet git dotnet-sonarscanner versionmark apimark-msbuild textlint sbommark
           echo "✓ Tool versions captured"
 
       # === CAPTURE OTS SELF-VALIDATION RESULTS ===
@@ -164,6 +164,12 @@ jobs:
           dotnet versionmark
           --validate
           --results artifacts/versionmark-self-validation-${{ matrix.os }}.trx
+
+      - name: Run SbomMark self-validation
+        run: >
+          dotnet sbommark
+          --validate
+          --results artifacts/sbommark-self-validation-${{ matrix.os }}.trx
 
       # === BUILD AND TEST ===
       # This section builds and tests the project.
@@ -247,11 +253,39 @@ jobs:
             Where-Object { $_.FullName -match '[\\/]bin[\\/]Release[\\/][^\\/]+$' } |
             Copy-Item -Destination packages
 
+      # SbomMark embedded a CycloneDX 1.6 and an SPDX 2.3 SBOM in each package during 'dotnet pack'.
+      # 'verify' checks that they still describe every file of the package, and 'check' evaluates
+      # them against the NTIA 2021 minimum elements; either fails the build on a finding. The symbol
+      # packages (.snupkg) carry no SBOM and are not matched by the pattern.
+      - name: Verify and check package SBOMs with SbomMark
+        shell: bash
+        run: |
+          for package in packages/*.nupkg; do
+            dotnet sbommark verify "$package"
+            dotnet sbommark check "$package" --profile ntia-2021
+          done
+
+      # Informational: BSI TR-03183-2 status of the package SBOMs; never fails the job.
+      - name: Report BSI TR-03183-2 status of package SBOMs with SbomMark
+        shell: bash
+        continue-on-error: true
+        run: |
+          for package in packages/*.nupkg; do
+            dotnet sbommark check "$package" --profile bsi-tr-03183-2 || true
+          done
+
       - name: Assert NuGet Packages with FileAssert
         run: >
           dotnet fileassert
           --results artifacts/fileassert-api-docs-${{ matrix.os }}.trx
           api-docs
+
+      # FileAssert asserts that each package carries both SBOM formats (OTS evidence for SbomMark).
+      - name: Assert package SBOMs with FileAssert
+        run: >
+          dotnet fileassert
+          --results artifacts/fileassert-sbommark-${{ matrix.os }}.trx
+          sbommark
 
       # === UPLOAD ARTIFACTS ===
       # This section uploads all generated artifacts for use by downstream jobs.
@@ -334,7 +368,9 @@ jobs:
         with:
           category: "/language:csharp"
           output: artifacts
-          upload: false
+          # Upload to GitHub code scanning in addition to the SARIF artifact. Dependabot runs only get a
+          # read-only token (the upload would fail with HTTP 403), so skip the upload for them.
+          upload: ${{ github.actor == 'dependabot[bot]' && 'never' || 'always' }}
 
       # === UPLOAD ARTIFACTS ===
       # This section uploads all generated artifacts for use by downstream jobs.
@@ -395,7 +431,7 @@ jobs:
           dotnet versionmark --capture --job-id "build-docs" \
             --output "artifacts/versionmark-build-docs.json" -- \
             dotnet git pandoc weasyprint sarifmark sonarmark reqstream \
-            buildmark versionmark reviewmark fileassert textlint sysml2tools canvasnet
+            buildmark versionmark reviewmark fileassert textlint sysml2tools canvasnet sbommark
           echo "✓ Tool versions captured"
 
       # === PREPARE DOCUMENT OUTPUT ===
@@ -457,6 +493,41 @@ jobs:
         run: |
           echo "=== Build Notes Report ==="
           cat docs/build_notes/generated/build_notes.md
+
+      # SbomMark reports the SBOM embedded in each package of this run (windows build, matching this job's OS):
+      # one section for each of the four packages. The package ids share a prefix, so the packages are named
+      # explicitly rather than globbed.
+      - name: Download packages for SBOM reports
+        uses: actions/download-artifact@v8
+        with:
+          name: packages-windows-latest
+          path: sbom-packages
+
+      - name: Generate SBOM Reports with SbomMark
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          dotnet sbommark report "sbom-packages/DemaConsulting.Plexus.${VERSION}.nupkg" \
+            --depth 1 --dependencies all --group license --title "Core Library Dependency Report" \
+            --output docs/build_notes/generated/sbom-core.md
+          dotnet sbommark report "sbom-packages/DemaConsulting.Plexus.Rendering.${VERSION}.nupkg" \
+            --depth 1 --dependencies all --group license --title "Rendering Library Dependency Report" \
+            --output docs/build_notes/generated/sbom-rendering.md
+          dotnet sbommark report "sbom-packages/DemaConsulting.Plexus.Avalonia.${VERSION}.nupkg" \
+            --depth 1 --dependencies all --group license --title "Avalonia Editor Dependency Report" \
+            --output docs/build_notes/generated/sbom-avalonia.md
+          dotnet sbommark report "sbom-packages/DemaConsulting.Plexus.Avalonia.PropertyGrid.${VERSION}.nupkg" \
+            --depth 1 --dependencies all --group license --title "Avalonia Property Grid Dependency Report" \
+            --output docs/build_notes/generated/sbom-property-grid.md
+
+      - name: Display SBOM Reports
+        shell: bash
+        run: |
+          for report in core rendering avalonia property-grid; do
+            echo "=== SBOM Report: ${report} ==="
+            cat "docs/build_notes/generated/sbom-${report}.md"
+          done
 
       - name: Publish Tool Versions
         shell: bash

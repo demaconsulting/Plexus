@@ -15,6 +15,7 @@ package OtsTools {
         part reqStream : ReqStream;
         part reviewMark : ReviewMark;
         part sarifMark : SarifMark;
+        part sbomMark : SbomMark;
         part sonarMark : SonarMark;
         part sonarScanner : SonarScanner;
         part sysml2Tools : SysML2Tools;
@@ -106,6 +107,16 @@ package OtsTools {
             requirementFiles = ("docs/reqstream/ots/tools/sarifmark.yaml");
         }
     }
+    part def SbomMark {
+        doc /* OTS tool: DemaConsulting.SbomMark.MSBuild and DemaConsulting.SbomMark.Tool, package SBOM generation, verification, and reporting tool. */
+
+        metadata info : SoftwareInfo {
+            designFiles = ("docs/design/ots/tools/sbommark.md");
+            verificationFiles = ("docs/verification/ots/tools/sbommark.md");
+            requirementFiles = ("docs/reqstream/ots/tools/sbommark.yaml");
+        }
+    }
+
     part def SonarMark {
         doc /* OTS tool: DemaConsulting.SonarMark, SonarCloud quality report tool. */
 

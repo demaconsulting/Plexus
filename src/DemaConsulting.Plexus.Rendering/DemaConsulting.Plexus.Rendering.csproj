@@ -36,11 +36,11 @@
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <AnalysisLevel>latest</AnalysisLevel>
 
-    <!-- SBOM Configuration -->
-    <GenerateSBOM>true</GenerateSBOM>
-    <SBOMPackageName>$(PackageId)</SBOMPackageName>
-    <SBOMPackageVersion>$(Version)</SBOMPackageVersion>
-    <SBOMPackageSupplier>Organization: $(Company)</SBOMPackageSupplier>
+    <!-- SBOM Configuration: SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM in the package on 'dotnet pack';
+         the package identity comes from the nuspec and the supplier defaults to the authors.
+         Pack evaluates the NTIA 2021 profile, the same gate that CI applies with 'sbommark check'; CI reports the
+         BSI TR-03183-2 status separately, for information only. -->
+    <SbomMarkConformance>ntia-2021</SbomMarkConformance>
 
     <!-- API Documentation Configuration -->
     <!-- ApiMark turns this project's XML doc comments into gradually-disclosed Markdown API
@@ -68,9 +68,26 @@
   <!-- Build Tool Dependencies -->
   <ItemGroup>
     <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.5.12" PrivateAssets="All" />
-    <PackageReference Include="Microsoft.Sbom.Targets" Version="4.1.13" PrivateAssets="All" />
+    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.6" PrivateAssets="all" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
   </ItemGroup>
+
+  <!-- Reviewed license conclusions of the shipped third-party packages. The owner decided on 2026-12-17 (policy: AND of
+       the declared license and the licenses of the bundled work) the conclusions of DemaConsulting.CanvasNet (bundled
+       fonts) and System.Numerics.Tensors (code derived from AMD libm). -->
+  <ItemGroup Label="Reviewed license conclusions (agent-reviewed 2026-12-16, decided 2026-12-17)">
+    <SbomMarkConclude Include="DemaConsulting.CanvasNet" Version="[0.2.0, 0.3.0)" Declared="MIT"
+                      License="MIT AND OFL-1.1-RFN AND OFL-1.1-no-RFN" Reason="nuspec MIT; bundled Liberation and Noto fonts; decided 2026-12-17 under owner AND policy" />
+    <SbomMarkConclude Include="System.Numerics.Tensors" Version="[10.0.0, 11.0.0)" Declared="MIT"
+                      License="MIT AND BSD-3-Clause" Reason="nuspec MIT; aocl-libm-ose BSD-3-Clause code; decided 2026-12-17 under owner AND policy" />
+    <SbomMarkConclude Include="DemaConsulting.CanvasNet.Svg" Version="[0.2.0, 0.3.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
+  </ItemGroup>
+
+  <!-- A stale review (SBM3046 or SBM3049) stays a visible warning, so that a dependency bump is not a failed build -->
+  <PropertyGroup>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);SBM3046;SBM3049</WarningsNotAsErrors>
+  </PropertyGroup>
 
   <!-- Code Analysis Dependencies -->
   <ItemGroup>

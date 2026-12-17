@@ -36,6 +36,7 @@ Each item's individual verification document (`docs/verification/ots/{ots-name}.
 | ReqStream | Self-validation CLI suite plus pipeline evidence via --enforce traceability |
 | ReviewMark | Self-validation CLI suite plus pipeline evidence via review plan/report |
 | SarifMark | Self-validation CLI suite plus pipeline evidence via SARIF markdown report |
+| SbomMark | Self-validation CLI suite plus pipeline evidence via package verification and SBOM assertions |
 | SonarMark | Self-validation CLI suite plus pipeline evidence via SonarCloud report |
 | SonarScanner | Pipeline evidence: FileAssert assertion on the submitted analysis task |
 | SvgSkia | PlexusAvalonia icon tests loading valid and malformed SVG |

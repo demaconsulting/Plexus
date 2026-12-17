@@ -36,11 +36,14 @@
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <AnalysisLevel>latest</AnalysisLevel>
 
-    <!-- SBOM Configuration -->
-    <GenerateSBOM>true</GenerateSBOM>
-    <SBOMPackageName>$(PackageId)</SBOMPackageName>
-    <SBOMPackageVersion>$(Version)</SBOMPackageVersion>
-    <SBOMPackageSupplier>Organization: $(Company)</SBOMPackageSupplier>
+    <!-- SBOM Configuration: SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM in the package on 'dotnet pack';
+         the package identity comes from the nuspec and the supplier defaults to the authors.
+         Pack evaluates the NTIA 2021 profile, the same gate that CI applies with 'sbommark check'; CI reports the
+         BSI TR-03183-2 status separately, for information only. -->
+    <SbomMarkConformance>ntia-2021</SbomMarkConformance>
+    <!-- SbomMarkDecorationFile names the file that states the Adobe DNG SDK license text (LicenseRef-Adobe-DNG-SDK) and
+         the conclusions of the Skia native assets that need it; SbomMark refuses a LicenseRef- in SbomMarkConclude. -->
+    <SbomMarkDecorationFile>sbom-decoration-skia.yaml</SbomMarkDecorationFile>
 
     <!-- API Documentation Configuration -->
     <!-- ApiMark turns this project's XML doc comments into gradually-disclosed Markdown API
@@ -68,9 +71,64 @@
   <!-- Build Tool Dependencies -->
   <ItemGroup>
     <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.5.12" PrivateAssets="All" />
-    <PackageReference Include="Microsoft.Sbom.Targets" Version="4.1.13" PrivateAssets="All" />
+    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.6" PrivateAssets="all" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
   </ItemGroup>
+
+  <!-- Reviewed license conclusions of the shipped third-party packages. The owner decided on 2026-12-17 (policy: AND of
+       the declared license and the licenses of the bundled work) the conclusions of Avalonia.Remote.Protocol and
+       Avalonia, which carry code from other projects, and of the Skia and HarfBuzz native assets, which bundle native
+       libraries. The macOS and Win32 Skia natives, which carry an Adobe DNG SDK license, are concluded in
+       sbom-decoration-skia.yaml; the Linux Skia natives stay unconcluded (see that file). -->
+  <ItemGroup Label="Reviewed license conclusions (agent-reviewed 2026-12-16, decided 2026-12-17)">
+    <SbomMarkConclude Include="Avalonia" Version="[12.1.6]" Declared="MIT"
+                      License="MIT AND MS-PL AND Apache-2.0 AND BSD-3-Clause" Reason="nuspec MIT; MS-PL, Apache-2.0, BSD-3 source files; decided 2026-12-17 under owner AND policy" />
+    <SbomMarkConclude Include="Avalonia.Remote.Protocol" Version="[12.1.6]" Declared="MIT"
+                      License="MIT AND BSD-3-Clause" Reason="nuspec MIT; Metsys.Bson BSD-3-Clause source; decided 2026-12-17 under owner AND policy" />
+    <SbomMarkConclude Include="Avalonia.Skia" Version="[12.1.6]" Declared="MIT"
+                      License="MIT AND BSD-3-Clause" Reason="nuspec MIT; Chromium-derived BSD-3-Clause code; decided 2026-12-17 under owner AND policy" />
+    <SbomMarkConclude Include="SkiaSharp.NativeAssets.WebAssembly" Version="[3.119.4]" Declared="MIT"
+                      License="MIT AND BSD-3-Clause AND Zlib AND libpng-2.0 AND IJG AND (FTL OR GPL-2.0-or-later) AND OFL-1.1" Reason="nuspec MIT; Skia and bundled native libraries; decided 2026-12-17 under owner AND policy" />
+    <SbomMarkConclude Include="HarfBuzzSharp.NativeAssets.Linux" Version="[14.2.0]" Declared="MIT"
+                      License="MIT AND MIT-Modern-Variant AND Unicode-3.0" Reason="nuspec MIT; HarfBuzz Old MIT, Unicode emoji data; decided 2026-12-17 under owner AND policy" />
+    <SbomMarkConclude Include="HarfBuzzSharp.NativeAssets.macOS" Version="[14.2.0]" Declared="MIT"
+                      License="MIT AND MIT-Modern-Variant AND Unicode-3.0" Reason="nuspec MIT; HarfBuzz Old MIT, Unicode emoji data; decided 2026-12-17 under owner AND policy" />
+    <SbomMarkConclude Include="HarfBuzzSharp.NativeAssets.Win32" Version="[14.2.0]" Declared="MIT"
+                      License="MIT AND MIT-Modern-Variant AND Unicode-3.0" Reason="nuspec MIT; HarfBuzz Old MIT, Unicode emoji data; decided 2026-12-17 under owner AND policy" />
+    <SbomMarkConclude Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="[8.3.1.3]" Declared="MIT"
+                      License="MIT AND MIT-Modern-Variant AND Unicode-DFS-2016" Reason="nuspec MIT; HarfBuzz Old MIT, Unicode emoji data; decided 2026-12-17 under owner AND policy" />
+    <SbomMarkConclude Include="Avalonia.BuildServices" Version="[11.0.0, 12.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="MicroCom.Runtime" Version="[0.11.0, 0.12.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="ExCSS" Version="[4.0.0, 5.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream license.txt (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="SkiaSharp" Version="[4.0.0, 5.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; in-package LICENSE.txt (MIT text) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="HarfBuzzSharp" Version="[14.0.0, 15.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; in-package LICENSE.txt (MIT text) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="ShimSkiaSharp" Version="[5.0.0, 6.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Svg.Animation" Version="[5.0.0, 6.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Svg.Model" Version="[5.0.0, 6.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Svg.SceneGraph" Version="[5.0.0, 6.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Svg.Skia" Version="[5.0.0, 6.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Svg.Controls.Skia.Avalonia" Version="[12.0.0, 13.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT) at package commit reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Svg.Custom" Version="[5.0.0, 6.0.0)" Declared="MS-PL"
+                      License="MS-PL" Reason="nuspec MS-PL expression; upstream src/Svg.Custom/LICENSE.TXT (MS-PL text) reviewed 2026-12-16" />
+  </ItemGroup>
+
+  <!-- A stale review (SBM3046 or SBM3049) stays a visible warning, so that a dependency bump is not a failed build.
+       SBM2003 is accepted: the concluded license of the WebAssembly Skia native assets has an OR (FreeType: FTL or
+       GPL-2.0-or-later), which CycloneDX writes as one expression that leaves out the declared license (SPDX keeps both). -->
+  <PropertyGroup>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);SBM3046;SBM3049;SBM2003</WarningsNotAsErrors>
+  </PropertyGroup>
 
   <!-- Code Analysis Dependencies -->
   <ItemGroup>
