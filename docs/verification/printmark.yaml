@@ -1,0 +1,93 @@
+---
+# Plexus Verification Design Document, built by PrintMark
+printmark: 1
+language: en-US
+theme: [../theme/dema.theme.yaml]
+heading-numbers: {enabled: true, depth: 3}
+pdfa: a3u
+parts:
+  - {id: cover, kind: cover, template: cover}
+  - {id: contents, kind: toc, title: Contents, depth: 3, start: next}
+  - id: verification
+    start: next
+    files:
+      - title.txt
+      - introduction.md
+      - plexus.md
+      - plexus/geometry.md
+      - plexus/connection-rules.md
+      - plexus/model.md
+      - plexus/model/diagram.md
+      - plexus/model/page-collection.md
+      - plexus/model/diagram-page.md
+      - plexus/model/node.md
+      - plexus/model/wire.md
+      - plexus/model/annotation.md
+      - plexus/model/group.md
+      - plexus/history.md
+      - plexus/history/undo-history.md
+      - plexus/types.md
+      - plexus/types/node-type-registry.md
+      - plexus/types/icon-source.md
+      - plexus/properties.md
+      - plexus/properties/property-definition.md
+      - plexus/properties/property-bag.md
+      - plexus/routing.md
+      - plexus/routing/orthogonal-router.md
+      - plexus/routing/simple-router.md
+      - plexus/scene.md
+      - plexus/scene/diagram-theme.md
+      - plexus/scene/node-layout.md
+      - plexus/scene/text-measurement.md
+      - plexus/scene/scene-builder.md
+      - plexus/scene/diagram-scene.md
+      - plexus/serialization.md
+      - plexus/serialization/snapshot.md
+      - plexus/serialization/plexus-clipboard.md
+      - plexus-rendering.md
+      - plexus-rendering/plexus-renderer.md
+      - plexus-rendering/scene-painter.md
+      - plexus-rendering/canvas-text-measurer.md
+      - plexus-rendering/icon-cache.md
+      - plexus-avalonia.md
+      - plexus-avalonia/editor.md
+      - plexus-avalonia/editor/diagram-editor.md
+      - plexus-avalonia/editor/gestures.md
+      - plexus-avalonia/editor/diagram-clipboard.md
+      - plexus-avalonia/editor/node-type-drag-source.md
+      - plexus-avalonia/editor/node-palette.md
+      - plexus-avalonia/scene-painter.md
+      - plexus-avalonia/avalonia-text-measurer.md
+      - plexus-avalonia/plexus-icons.md
+      - plexus-avalonia-property-grid.md
+      - plexus-avalonia-property-grid/property-model.md
+      - plexus-avalonia-property-grid/property-sources.md
+      - plexus-avalonia-property-grid/edit-session.md
+      - plexus-avalonia-property-grid/editor-registry.md
+      - plexus-avalonia-property-grid/property-grid-control.md
+      - plexus-avalonia-property-grid/property-editors.md
+      - plexus-avalonia-property-grid/collection-editor-ui.md
+      - plexus-avalonia-property-grid/property-grid-dialog.md
+      - plexus-avalonia-property-grid/plexus-node-source.md
+      - plexus-avalonia-property-grid/node-properties-dialog.md
+      - ots.md
+      - ots/avalonia.md
+      - ots/canvasnet.md
+      - ots/svg-skia.md
+      - ots/tools/apimark.md
+      - ots/tools/buildmark.md
+      - ots/tools/canvasnet-tool.md
+      - ots/tools/fileassert.md
+      - ots/tools/lintmark.md
+      - ots/tools/printmark.md
+      - ots/tools/reqstream.md
+      - ots/tools/reviewmark.md
+      - ots/tools/sarifmark.md
+      - ots/tools/sbommark.md
+      - ots/tools/sonarmark.md
+      - ots/tools/sonarscanner.md
+      - ots/tools/sysml2tools.md
+      - ots/tools/textlint.md
+      - ots/tools/versionmark.md
+      - ots/tools/xunit.md
+      - ots/tools/yamllint.md

@@ -1,0 +1,30 @@
+---
+# Plexus User Guide, built by PrintMark
+printmark: 1
+language: en-US
+theme: [../theme/dema.theme.yaml]
+resource-path: [../images]
+heading-numbers: {enabled: true, depth: 3}
+pdfa: a3u
+parts:
+  - {id: cover, kind: cover, template: cover}
+  - {id: contents, kind: toc, title: Contents, depth: 3, start: next}
+  - id: guide
+    start: next
+    files:
+      - title.txt
+      - introduction.md
+      - getting-started.md
+      - node-types.md
+      - building.md
+      - history.md
+      - files-clipboard.md
+      - serialization.md
+      - rendering.md
+      - editor.md
+      - palette.md
+      - property-grid.md
+      - styling.md
+      - wires.md
+      - extending.md
+      - testing.md
