@@ -12,7 +12,7 @@ sections:
         requirements:
           - id: PlexusAvaloniaPropertyGrid-NodePropertiesDialog-Show
             title: >-
-              The dialog shall be titled "<name> - Properties" with the name of the node.
+              The dialog shall be titled "`<name>` - Properties" with the name of the node.
             justification: |
               Decomposes PlexusAvaloniaPropertyGrid-Plexus-Dialog; hosts open it with one call and the user sees which
               node it belongs to.

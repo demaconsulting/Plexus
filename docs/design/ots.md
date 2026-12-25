@@ -35,10 +35,10 @@ third-party libraries, but they are not shipped and are outside the scope of thi
 | Avalonia | Runtime | UI framework for the PlexusAvalonia and PlexusAvaloniaPropertyGrid controls |
 | BuildMark | Tool | Generates build-notes documentation from GitHub Actions metadata |
 | CanvasNet | Runtime | Drawing, text, SVG rasterization and PNG encoding for PlexusRendering |
-| CanvasNet Tool | Tool | Pandoc filter drawing the diagrams of the documents; renders the README hero image |
-| FileAssert | Tool | Validates generated documents (HTML/PDF) against acceptance criteria |
+| CanvasNet Tool | Tool | Draws and compares the pictures of the repository at authoring time (README hero image) |
+| FileAssert | Tool | Validates generated PDF documents against acceptance criteria |
 | LintMark | Tool | Lints Markdown files (`lint.ps1`) and fixes them locally (`fix.ps1`) |
-| Pandoc | Tool | Converts Markdown documentation to HTML |
+| PrintMark | Tool | Compiles Markdown documentation directly to PDF |
 | ReqStream | Tool | Enforces requirements-to-test traceability |
 | ReviewMark | Tool | Enforces file review coverage and currency |
 | SarifMark | Tool | Converts CodeQL SARIF results into a markdown report |
@@ -49,7 +49,6 @@ third-party libraries, but they are not shipped and are outside the scope of thi
 | SysML2Tools | Tool | Validates the SysML2 architecture model and renders its views to SVG |
 | TextLint | Tool | Spell-checks documentation, configuration and source files |
 | VersionMark | Tool | Captures and publishes tool-version information |
-| WeasyPrint | Tool | Converts HTML documentation to PDF |
 | xUnit | Tool | Discovers and executes unit and integration tests |
 | YamlLint | Tool | Lints YAML files (`lint.ps1`) and fixes them locally (`fix.ps1`) |
 

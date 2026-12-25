@@ -22,7 +22,7 @@ build their own window create the same context over their own staged grid or ses
 ### Data Model
 
 - `NodePropertiesDialog` has no state of its own: a static class that creates a `PropertyGridDialog` titled
-  "<name> - Properties" (480 by 640 device-independent pixels) for the node.
+  "`<name>` - Properties" (480 by 640 device-independent pixels) for the node.
 - `NodePropertiesDialogOptions` is an immutable record: `Preview` (the factory, `Func<NodePreviewContext, Control>`,
   null for the plain dialog), `PreviewPlacement` (`Side`, the default, or `Top`), `Title` (null for the default title)
   and `Width` and `Height` (null for the defaults). The default sizes are 480 by 640 without a preview, 880 by 640 with
