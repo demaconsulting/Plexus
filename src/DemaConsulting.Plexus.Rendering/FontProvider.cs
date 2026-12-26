@@ -1,5 +1,7 @@
 using System.Collections.Concurrent;
 using DemaConsulting.CanvasNet.Fonts;
+using DemaConsulting.Fonts;
+using DemaConsulting.Fonts.Liberation;
 
 namespace DemaConsulting.Plexus.Rendering;
 
@@ -39,12 +41,12 @@ internal static class FontProvider
     {
         // A system match can still fail to parse (unsupported CFF flavors, corrupt files), and
         // that must never stop rendering, so any such failure falls through to the bundled font
-        var match = SystemFontCatalog.FindBestMatch(family, bold, false, false, false);
-        if (match is { } info)
+        var match = SystemFontCatalog.FindBestMatch(family, bold, false, false, false, false);
+        if (match is not null)
         {
             try
             {
-                return TrueTypeFont.Load(info.FilePath, info.FaceIndex);
+                return TrueTypeFont.Load(match);
             }
             catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException)
             {
@@ -52,6 +54,6 @@ internal static class FontProvider
             }
         }
 
-        return SystemFontCatalog.LoadBundledFallback(false, false, bold, false);
+        return TrueTypeFont.Load(bold ? LiberationFonts.SansBold : LiberationFonts.SansRegular);
     }
 }
