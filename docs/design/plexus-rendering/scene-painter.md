@@ -17,7 +17,7 @@ An instance is bound to one surface and holds immutable state set at constructio
 | Field | Type | Meaning |
 | --------- | ----------- | ------------------------------------------------------------- |
 | surface | `Surface` | The pixel surface being painted; must not be null |
-| canvas | `Canvas` | The CanvasNet drawing facade over the surface |
+| canvas | `DrawingContext` | The CanvasNet drawing facade over the surface |
 | origin | `Point` | The diagram point that maps to the surface's top-left pixel |
 | scale | `double` | Pixels per diagram unit; finite and greater than zero |
 
