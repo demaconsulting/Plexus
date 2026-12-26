@@ -37,7 +37,7 @@ internal sealed class ScenePainter
     /// <summary>
     ///     The CanvasNet drawing facade that fills and strokes onto the surface.
     /// </summary>
-    private readonly Canvas _canvas;
+    private readonly DrawingContext _canvas;
 
     /// <summary>
     ///     The surface being painted.
@@ -64,7 +64,7 @@ internal sealed class ScenePainter
     {
         ArgumentNullException.ThrowIfNull(surface);
         _surface = surface;
-        _canvas = new Canvas(surface);
+        _canvas = new DrawingContext(surface);
         _origin = origin;
         _scale = scale;
     }
@@ -315,7 +315,8 @@ internal sealed class ScenePainter
         var deviceTop = (rect.Top - _origin.Y) * _scale;
         var deviceHeight = rect.Height * _scale;
         var baseline = Math.Round(deviceTop + ((deviceHeight - (metrics.Ascent + metrics.Descent)) / 2) + metrics.Ascent);
-        _canvas.DrawText(
+        TextRenderer.DrawText(
+            _canvas,
             primitive.Text,
             (float)((anchorX - _origin.X) * _scale),
             (float)baseline,
