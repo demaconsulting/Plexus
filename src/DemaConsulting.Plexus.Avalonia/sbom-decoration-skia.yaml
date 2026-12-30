@@ -10,7 +10,7 @@ schema: sbommark-decoration/1
 # (SBM3048). Each override concludes the license of one package; the component below carries the license text that the
 # LicenseRef stands for, so that the SBOM defines it. The overrides name the packages exactly and carry no version: a
 # decoration override accepts an exact version only, not a range. Review the conclusions again when the package line
-# changes (the packages are pinned by Avalonia.Skia).
+# changes (the packages are the ones that Avalonia.Skia brings in).
 #
 # Not concluded here: SkiaSharp.NativeAssets.Linux. The owner's expression for it combines the LicenseRef with an OR
 # (FreeType: FTL or GPL-2.0-or-later), and CycloneDX cannot write the text of a LicenseRef inside a compound expression

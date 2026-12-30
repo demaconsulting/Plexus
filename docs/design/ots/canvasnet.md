@@ -25,8 +25,8 @@ per render call and are not shared across threads; there is no global initializa
 disposing the per-render surfaces. `IconCache` rasterizes the host-supplied icon text from memory and supplies no
 image resolver, so CanvasNet performs no file or network access for an icon: an `<image>` link in an icon draws
 nothing. The file-access policy that CanvasNet applies to linked files therefore does not affect Plexus, and
-Plexus sets none. Because the library is in a pre-release state, the dependency is pinned to an
-exact package version in `src/DemaConsulting.Plexus.Rendering/DemaConsulting.Plexus.Rendering.csproj`.
+Plexus sets none. The dependency is a plain package version (a minimum version) in
+`src/DemaConsulting.Plexus.Rendering/DemaConsulting.Plexus.Rendering.csproj`.
 
 ### Known Limitations
 
