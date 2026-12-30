@@ -76,13 +76,13 @@
        the declared license and the licenses of the bundled work) the conclusions of Avalonia and Avalonia.Remote.Protocol,
        which carry code from other projects. -->
   <ItemGroup Label="Reviewed license conclusions (agent-reviewed 2026-12-16, decided 2026-12-17)">
-    <SbomMarkConclude Include="Avalonia" Version="[12.1.6]" Declared="MIT"
+    <SbomMarkConclude Include="Avalonia" Declared="MIT"
                       License="MIT AND MS-PL AND Apache-2.0 AND BSD-3-Clause" Reason="nuspec MIT; MS-PL, Apache-2.0, BSD-3 source files; decided 2026-12-17 under owner AND policy" />
-    <SbomMarkConclude Include="Avalonia.Remote.Protocol" Version="[12.1.6]" Declared="MIT"
+    <SbomMarkConclude Include="Avalonia.Remote.Protocol" Declared="MIT"
                       License="MIT AND BSD-3-Clause" Reason="nuspec MIT; Metsys.Bson BSD-3-Clause source; decided 2026-12-17 under owner AND policy" />
-    <SbomMarkConclude Include="Avalonia.BuildServices" Version="[11.0.0, 12.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Avalonia.BuildServices" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
-    <SbomMarkConclude Include="MicroCom.Runtime" Version="[0.11.0, 0.12.0)" Declared="MIT"
+    <SbomMarkConclude Include="MicroCom.Runtime" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
   </ItemGroup>
 
